@@ -28,6 +28,17 @@ Set-MpPreference -DisableIntrusionPreventionSystem $true
 Set-MpPreference -EnableControlledFolderAccess Disabled
 Set-MpPreference -DisableArchiveScanning $true
 
+$regPaths = @(
+    "HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender",
+    "HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection"
+)
+
+foreach ($regPath in $regPaths) {
+    if (-not (Test-Path $regPath)) {
+        New-Item -Path $regPath -Force | Out-Null
+    }
+}
+
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender" -Name "DisableAntiSpyware" -Value 1 -Type DWord
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender" -Name "DisableAntiVirus" -Value 1 -Type DWord
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" -Name "DisableBehaviorMonitoring" -Value 1 -Type DWord
