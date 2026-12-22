@@ -37,7 +37,7 @@ Invoke-WebRequest -Uri $urlBinary -OutFile "$folderPath\Service 1.exe"
 
 Write-Host "[+] Granting write privileges to BUILTIN\Users for the folder`n"
 # Grant write privileges to BUILTIN\Users for the folder
-icacls "C:\Program Files\Vulnerable Service1\" /grant BUILTIN\Users:W
+icacls "C:\Program Files\Vulnerable Service1" /grant BUILTIN\Users:W
 
 Write-Host "[+] Installing the Service 1`n"
 # Install the Service 1

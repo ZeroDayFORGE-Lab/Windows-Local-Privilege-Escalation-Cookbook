@@ -105,13 +105,7 @@ Remove-Service -Name "Vulnerable Service 1"
 
 ### Manual Enumeration
 
-1) Open a command prompt and use the following command to find out if there is any service application vulnerable to Unquoted Service Path:
-
-```
-wmic service get name,pathname,displayname,startmode | findstr /i auto | findstr /i /v "C:\Windows\\" | findstr /i /v """
-```
-
-or 
+1) Open a PowerShell and use the following command to find out if there is any service application vulnerable to Unquoted Service Path:
 
 ```
 Get-CimInstance Win32_Service |

@@ -20,7 +20,7 @@ Write-Host $ascii`n
 Write-Host "[+] Installing IIS Web Server with required features`n"
 
 # Check if Server or Workstation SKU
-$os = Get-WmiObject -Class Win32_OperatingSystem
+$os = Get-CimInstance -ClassName Win32_OperatingSystem
 if ($os.Caption -match "Server") {
         Install-WindowsFeature -Name Web-Server, Web-Asp-Net45, NET-WCF-Services45, NET-HTTP-Activation
 } else {
